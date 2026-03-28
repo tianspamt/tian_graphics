@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>TIAN GRAPHICS – Christian Pagapong</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">TIAN GRAPHICS</div>
+        <nav>
+            <ul>
+                <a href="#home">Home</a>
+                <a href="#about">About me</a>
+                <a href="#projects-section">Projects</a>
+                <a href="#projects-section">Services</a>
+                <a href="#home">Contact</a>
+                <a href="#" class="btn" id="letsTalkBtn">Let's Talk</a>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h2>CHRISTIAN PAGAPONG</h2>
+            <h1>HAY! I'M CHRISTIAN<br><span>I'M A DESIGNER!</span></h1>
+            <p>
+                Where creativity meets precision, I specialize in crafting impactful designs
+                that transform ideas into powerful visual experiences. From branding and
+                marketing materials to custom graphics that leave a lasting impression, my
+                work is dedicated to making your brand both memorable and effective.
+            </p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/christian.pagapong/"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/tianspamt?igsh=bmlldW9ienZ6MG44"><i class="fab fa-instagram"></i></a>
+                <a href=""><i class="fab fa-telegram"></i></a>
+                <a href="#" class="btn" id="getTouchBtn">Get in Touch</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="assets/profile1.png" alt="Christian Pagapong">
+        </div>
+    </section>
+
+    <div class="divider"><hr></div>
+
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-photo">
+                <img src="assets/profile4.png" alt="Christian Pagapong">
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>ABOUT US</h3>
+                    <h1>I AM AVAILABLE FOR FREELANCE</h1>
+                    <h1><span>GRAPHIC DESIGNER</span></h1>
+                    <p>
+                        I'm Christian Pagapong, the creative mind behind Tian Graphics.
+                        I'm a passionate freelance Graphic Designer and a 3rd year BSIT student
+                        with 3 years of experience creating impactful designs. Over the years,
+                        I've worked on logos, posters, and t-shirt designs, helping brands and
+                        individuals bring their ideas to life through visual creativity.
+                    </p>
+                    <p>
+                        I combine my technical background in IT with a strong eye for design to
+                        deliver visuals that are modern, engaging, and effective. Whether it's
+                        branding, promotional materials, or custom graphics, I'm committed to
+                        producing designs that not only stand out but also tell a story.
+                    </p>
+                </div>
+                <div class="about-skills">
+                    <h3>Software Skills</h3>
+                    <div class="skills-grid">
+                        <img src="assets/Canva-Logo-Design-Platform-Icon.png" alt="Canva">
+                        <img src="assets/InDesign-2024-logo-graphic-design-transparent-PNG-image.png" alt="InDesign">
+                        <img src="assets/PixelLab-Logo-Text-Editing-App-7477.png" alt="PixelLab">
+                        <img src="assets/Photoshop-logo-Adobe-symbol-digital-creativity-transparent-png-image.png" alt="Photoshop">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects-section">
+        <div class="project-text">
+            <h3>MY WORK</h3>
+            <h2>RECENT PROJECTS</h2>
+        </div>
+        <div class="projects-list" id="categoryCards"></div>
+    </section>
+
+    <div class="modal-overlay" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalCatTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <span id="modalCatLabel">Collection</span>
+                    <h3 id="modalCatTitle"></h3>
+                </div>
+                <button class="modal-close" id="modalClose" aria-label="Close gallery">&times;</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </div>
+
+    <div class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-label="Image zoom">
+        <button class="zoom-close" id="zoomClose" aria-label="Close zoom">&times;</button>
+        <button class="zoom-arrow prev" id="zoomPrev" aria-label="Previous image">&#8249;</button>
+        <img src="" alt="Zoomed project image" id="zoomImg">
+        <button class="zoom-arrow next" id="zoomNext" aria-label="Next image">&#8250;</button>
+        <div class="zoom-counter" id="zoomCounter"></div>
+    </div>
+
+    <script>
+    /* =====================================================
+       PROJECT DATA — embedded directly, no external file needed.
+       To add/remove images just edit the arrays below.
+       ===================================================== */
+    const categories = [
+      {
+        category: "Logo",
+        subtitle: "Event Logo · Shop Logo · Brand Logo",
+        images: [
+          "assets/logo/31sy talisay.png",
+          "assets/logo/FOUNDATION DAY LUNDAG - Copy.png",
+          "assets/logo/foundationday1.jpg",
+          "assets/logo/gundaya funrun logo - Copy.png",
+          "assets/logo/SK CUP ANDA 2025 - Copy - Copy.png",
+          "assets/logo/Untitled-1.png"
+        ]
+      },
+      {
+        category: "Social Media",
+        subtitle: "Event Poster · Contest Poster · Announcements",
+        images: [
+          "assets/socmed/10.jpg",
+          "assets/socmed/11.jpg",
+          "assets/socmed/BADMINTON CANDABONGpsd.jpg",
+          "assets/socmed/buwan ng wika7.jpg",
+          "assets/socmed/CANDABONG PASIGARBO20251.jpg",
+          "assets/socmed/CCis CHAMP - Copy.jpg",
+          "assets/socmed/CCJ 5STREAK.jpg",
+          "assets/socmed/CCJ CHAMP - Copy.jpg",
+          "assets/socmed/CHESS.jpg",
+          "assets/socmed/commision1.jpg",
+          "assets/socmed/CTAS 3RD - Copy.jpg",
+          "assets/socmed/DAY ONE - Copy.jpg",
+          "assets/socmed/DAY2 - Copy.jpg",
+          "assets/socmed/DAY3 - Copy.jpg",
+          "assets/socmed/DAY4 - Copy.jpg",
+          "assets/socmed/EVENT CALENDAR - Copy.jpg",
+          "assets/socmed/EVENT CALENDAR12 - Copy.jpg",
+          "assets/socmed/GAME ARTICLE - Copy.jpg",
+          "assets/socmed/GAME RESULT - Copy.jpg",
+          "assets/socmed/GAME RESULT - Copy.png",
+          "assets/socmed/GAME RESULTS - Copy.jpg",
+          "assets/socmed/intercolor volleyball.jpg",
+          "assets/socmed/INTERCOLORBASKETBALL.jpg",
+          "assets/socmed/INTERTEAM VOLLEYBALL MALE.jpg",
+          "assets/socmed/MEDAL TALLYday3 - Copy.jpg",
+          "assets/socmed/ML TOURNA CANDABONG - Copy.jpg",
+          "assets/socmed/ML TOURNA CANDABONG1 - Copy.jpg",
+          "assets/socmed/MUTYA NG CANDABONG 2K25POSTER1.jpg",
+          "assets/socmed/NATIONAL HEROES DAY2025 1.jpg",
+          "assets/socmed/NATIONAL HEROES DAY2025 6.jpg",
+          "assets/socmed/ninoyday1.jpg",
+          "assets/socmed/OFFICIALLY START - Copy.jpg",
+          "assets/socmed/POST2 - Copy.jpg",
+          "assets/socmed/POST3 - Copy.jpg",
+          "assets/socmed/POST4 - Copy.jpg",
+          "assets/socmed/POST5 - Copy.jpg",
+          "assets/socmed/POST6 - Copy.jpg",
+          "assets/socmed/POST7 - Copy.jpg",
+          "assets/socmed/POST8 - Copy.jpg",
+          "assets/socmed/RESULT(CHAMP,2ND,3RD) - Copy.jpg",
+          "assets/socmed/SANROQUE NHS PUBLICATION 2 - Copy.jpg",
+          "assets/socmed/SCUUA HEADER - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(BREAKING NEWS) - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(HAPPENING NOW) - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(IN PHOTOS) - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(JUST IN) - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(JUST IN).jpg",
+          "assets/socmed/SCUUA HEADER(LOOK) - Copy.jpg",
+          "assets/socmed/SCUUA HEADER(UPDATES) - Copy.jpg",
+          "assets/socmed/SCUUA POINTS TALLY - Copy.jpg",
+          "assets/socmed/SCUUA SPEAKER - Copy.jpg",
+          "assets/socmed/SKCUP ANDA POSTER - Copy - Copy.jpg",
+          "assets/socmed/sknight2k26 portrait - Copy.jpg",
+          "assets/socmed/sknight2026 - Copy.jpg",
+          "assets/socmed/TEACHERDAY - Copy.jpg",
+          "assets/socmed/teaser ccis - Copy.jpg",
+          "assets/socmed/teaser ccj - Copy.jpg",
+          "assets/socmed/teaser ctas - Copy.jpg",
+          "assets/socmed/Untitled-1666 - Copy.jpg",
+          "assets/socmed/WELCOMEBACK - Copy.jpg",
+          "assets/socmed/Wishing You.jpg",
+          "assets/socmed/WOMEN MONTH 2026.jpg"
+        ]
+      },
+      {
+        category: "T-Shirt",
+        subtitle: "Jersey · Polo Shirt · Esport Jersey",
+        images: [
+          "assets/tshirt/01-SCUAA BASKETBALL - Copy.jpg",
+          "assets/tshirt/02-SCUAA BASKETBALL - Copy.jpg",
+          "assets/tshirt/ACESS2POLO.jpg",
+          "assets/tshirt/dano WARMER MOCK-UP.jpg",
+          "assets/tshirt/FRONT - Copy.jpg",
+          "assets/tshirt/FUNRUNT - Copy.jpg",
+          "assets/tshirt/inivictus new ML2 - Copy.jpg",
+          "assets/tshirt/INTRAMS2025 FINAL.jpg",
+          "assets/tshirt/JESSICA JERSEY.jpg",
+          "assets/tshirt/KOFC POLO - Copy.jpg",
+          "assets/tshirt/POSTING2.jpg",
+          "assets/tshirt/PYC2K25 - Copy.jpg",
+          "assets/tshirt/pym polo.jpg",
+          "assets/tshirt/RUNNING SINGLET - Copy.jpg",
+          "assets/tshirt/SANROQUE NHS PUBLICATION 1.1 - Copy.jpg",
+          "assets/tshirt/SANROQUE NHS PUBLICATION 2.jpg",
+          "assets/tshirt/scuaa jersey1 - Copy.jpg",
+          "assets/tshirt/talisay2.jpg",
+          "assets/tshirt/UB TAKRAW - Copy.jpg",
+          "assets/tshirt/UB TAKRAW(2) - Copy.jpg"
+        ]
+      }
+    ];
+
+    /* NOTE: filenames with spaces work fine when set as img.src directly
+       in JavaScript — the browser handles encoding automatically.
+       No %20 needed when paths are NOT in a URL string.               */
+
+    let activeImages = [];
+    let zoomIndex    = 0;
+
+    /* ---- Build category cards ---- */
+    function renderCards() {
+        const wrap = document.getElementById('categoryCards');
+        wrap.innerHTML = categories.map((cat, idx) => {
+            const imgs  = cat.images || [];
+            const extra = imgs.length - 3;
+
+            let mosaicHtml;
+            if (imgs.length === 0) {
+                mosaicHtml = `<div class="card-mosaic single"><div class="mosaic-more">No images</div></div>`;
+            } else if (imgs.length === 1) {
+                mosaicHtml = `<div class="card-mosaic single">
+                    <img src="${imgs[0]}" alt="${cat.category}" loading="lazy">
+                </div>`;
+            } else {
+                const tiles = imgs.slice(0, 3).map((src, i) => {
+                    if (i === 2 && extra > 0) {
+                        return `<div class="mosaic-more">+${extra + 1}</div>`;
+                    }
+                    return `<img src="${src}" alt="${cat.category} preview ${i + 1}" loading="lazy">`;
+                }).join('');
+                mosaicHtml = `<div class="card-mosaic">${tiles}</div>`;
+            }
+
+            return `
+                <div class="project-card">
+                    ${mosaicHtml}
+                    <div class="project-card-body">
+                        <h4>${cat.category}</h4>
+                        <p>${cat.subtitle}</p>
+                        <button class="btn" onclick="openGallery(${idx})">View More</button>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    /* ---- Open gallery modal ---- */
+    function openGallery(idx) {
+        const cat    = categories[idx];
+        activeImages = cat.images || [];
+
+        document.getElementById('modalCatLabel').textContent = 'Collection';
+        document.getElementById('modalCatTitle').textContent = cat.category + ' Designs';
+        document.getElementById('galleryGrid').innerHTML = activeImages.map((src, i) => `
+            <img src="${src}"
+                 alt="${cat.category} design ${i + 1}"
+                 loading="lazy"
+                 onclick="openZoom(${i})"
+                 title="Click to zoom">
+        `).join('');
+
+        document.getElementById('galleryModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+        document.getElementById('galleryModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeGallery);
+    document.getElementById('galleryModal').addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeGallery();
+    });
+
+    /* ---- Zoom lightbox ---- */
+    function openZoom(i) {
+        zoomIndex = i;
+        renderZoom();
+        document.getElementById('zoomOverlay').classList.add('active');
+    }
+
+    function renderZoom() {
+        const img = document.getElementById('zoomImg');
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src           = activeImages[zoomIndex];
+            img.style.opacity = '1';
+        }, 80);
+        document.getElementById('zoomCounter').textContent =
+            `${zoomIndex + 1} / ${activeImages.length}`;
+    }
+
+    function zoomGoto(i) {
+        zoomIndex = (i + activeImages.length) % activeImages.length;
+        renderZoom();
+    }
+
+    function closeZoom() {
+        document.getElementById('zoomOverlay').classList.remove('active');
+    }
+
+    document.getElementById('zoomClose').addEventListener('click', closeZoom);
+    document.getElementById('zoomPrev').addEventListener('click', () => zoomGoto(zoomIndex - 1));
+    document.getElementById('zoomNext').addEventListener('click', () => zoomGoto(zoomIndex + 1));
+    document.getElementById('zoomOverlay').addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeZoom();
+    });
+
+    /* ---- Keyboard navigation ---- */
+    document.addEventListener('keydown', e => {
+        const zoomOpen    = document.getElementById('zoomOverlay').classList.contains('active');
+        const galleryOpen = document.getElementById('galleryModal').classList.contains('active');
+        if (zoomOpen) {
+            if (e.key === 'Escape')     closeZoom();
+            if (e.key === 'ArrowLeft')  zoomGoto(zoomIndex - 1);
+            if (e.key === 'ArrowRight') zoomGoto(zoomIndex + 1);
+        } else if (galleryOpen) {
+            if (e.key === 'Escape') closeGallery();
+        }
+    });
+
+    /* ---- Swipe on mobile ---- */
+    let swipeStartX = 0;
+    document.getElementById('zoomOverlay').addEventListener('touchstart', e => {
+        swipeStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.getElementById('zoomOverlay').addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        if (Math.abs(dx) > 40) zoomGoto(dx < 0 ? zoomIndex + 1 : zoomIndex - 1);
+    }, { passive: true });
+
+    /* ---- Contact compose ---- */
+    function openContactCompose() {
+        const email   = 'christianpagapong766@gmail.com';
+        const subject = encodeURIComponent("Let's talk about a project");
+        const body    = encodeURIComponent("Hi Christian,\n\nI would like to talk about a project. Please let me know your availability.\n\nBest regards,\n");
+        const gmail   = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
+        const mailto  = `mailto:${email}?subject=${subject}&body=${body}`;
+        if (confirm('Open Gmail? OK = Gmail  |  Cancel = default mail app')) {
+            window.open(gmail, '_blank');
+        } else {
+            window.location.href = mailto;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        ['letsTalkBtn', 'getTouchBtn'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.addEventListener('click', e => {
+                e.preventDefault();
+                openContactCompose();
+            });
+        });
+    });
+
+    /* ---- Render on load — no fetch needed ---- */
+    renderCards();
+    </script>
+
+</body>
+</html>
